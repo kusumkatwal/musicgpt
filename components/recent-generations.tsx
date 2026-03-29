@@ -30,13 +30,19 @@ export function RecentGenerations() {
         ref={listRef}
         className="flex flex-col gap-1 max-h-72 sm:max-h-80 md:max-h-96 overflow-y-auto"
       >
-        {generations.map((item) => (
-          <GenerationItem
-            key={item.id}
-            item={item}
-            onClick={() => handleOpen(item)}
-          />
-        ))}
+        {generations.length > 0 ? (
+          generations.map((item) => (
+            <GenerationItem
+              key={item.id}
+              item={item}
+              onClick={() => handleOpen(item)}
+            />
+          ))
+        ) : (
+          <div className="text-center text-gray-400 mt-10">
+            Start creating music 🎵
+          </div>
+        )}
       </div>
 
       {/* Player */}

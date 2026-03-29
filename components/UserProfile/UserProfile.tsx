@@ -124,20 +124,26 @@ export function UserProfile() {
             </div>
 
             {/* Generation Items */}
-            {generations.map((item: Generation) => (
-              <GenerationItem
-                key={item.id}
-                item={item}
-                hoveredItemId={hoveredItemId}
-                setHoveredItemId={setHoveredItemId}
-                onClick={() => {
-                  if (item.progress === 100) {
-                    setSelectedTrack(item);
-                    setIsPlayerOpen(true);
-                  }
-                }}
-              />
-            ))}
+            {generations.length > 0 ? (
+              generations.map((item) => (
+                <GenerationItem
+                  key={item.id}
+                  item={item}
+                  hoveredItemId={hoveredItemId}
+                  setHoveredItemId={setHoveredItemId}
+                  onClick={() => {
+                    if (item.progress === 100) {
+                      setSelectedTrack(item);
+                      setIsPlayerOpen(true);
+                    }
+                  }}
+                />
+              ))
+            ) : (
+              <div className="text-center text-gray-400 mt-10">
+                Start creating music 🎵
+              </div>
+            )}
 
             <MusicPlayerPopup
               isOpen={isPlayerOpen}
